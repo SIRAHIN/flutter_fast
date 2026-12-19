@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "flutter-expart-feature-fast",
+  "version": "0.1.0",
+  "description": "Rules for building Flutter apps with Riverpod, go_router and feature-first clean architecture. Each rule has an id and a reason, and nearly all have good and bad samples.",
+  "author": {
+    "name": "Shehanul Islam Rahin",
+    "url": "https://github.com/SIRAHIN"
+  },
+  "homepage": "https://sirahin.github.io/flutter_fast/",
+  "repository": "https://github.com/SIRAHIN/flutter_fast",
+  "license": "MIT",
+  "keywords": ["flutter", "dart", "riverpod", "go-router", "clean-architecture"]
+}

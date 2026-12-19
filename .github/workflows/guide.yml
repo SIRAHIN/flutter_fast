@@ -1,0 +1,61 @@
+name: Guide
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: No Claude credit in commits
+        run: |
+          # A squash merge turns the author of a commit into a co-author, so
+          # this looks at authors too.
+          if git log --format='Author: %an <%ae>%n%B' | grep -iE '^((author|co-authored-by):.*(claude|anthropic)|claude-session:)'; then
+            echo "Remove these lines, or set yourself as the author."
+            exit 1
+          fi
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed tool test skills
+      - run: dart analyze --fatal-infos tool test skills
+      - run: dart test
+      - run: dart run tool/guide.dart
+      # The lints ship with the guide. Their tests also check that each
+      # `Checked by` line names a real lint, and that each lint names a real rule.
+      - name: Check flutter_fast
+        working-directory: packages/flutter_fast
+        run: |
+          dart pub get --enforce-lockfile
+          dart format --output=none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+      # A private repo on a free plan has no Pages, so the site waits until the
+      # repo is public and Pages is set to deploy from GitHub Actions.
+      - if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

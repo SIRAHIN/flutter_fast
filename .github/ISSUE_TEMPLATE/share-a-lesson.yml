@@ -1,0 +1,52 @@
+name: Contribute a lesson
+description: Share what a project taught you. If it holds up, it is merged in your name.
+title: "Lesson: "
+labels: [lesson]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the author accepts your lesson, they commit it in your name, with your public GitHub no-reply address. You do not need to open a pull request.
+
+        **Issues are public.** Use a made-up shop example, with no names, code, data, links or business rules from a client or a private project.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: The rule this is about, or "none".
+      placeholder: arch-one-path
+    validations:
+      required: true
+  - type: textarea
+    id: lesson
+    attributes:
+      label: What went wrong, and what you learned
+      description: A few sentences. Say what happened in general terms.
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good code
+      render: dart
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad code
+      render: dart
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project code
+      description: An agent fills this in with a random code. Leave it empty if you write by hand. Never put a project name here.
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read every word. It has nothing from a client or a private project, and I may share it.
+          required: true

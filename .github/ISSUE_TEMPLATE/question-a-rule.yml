@@ -1,0 +1,36 @@
+name: Question a rule
+description: Say where a rule is wrong, unclear or costs too much
+title: "Question: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Use a made-up example, with no names, code or links from a client or a private project.
+  - type: input
+    id: id
+    attributes:
+      label: Rule id
+      description: The id is shown above the rule.
+      placeholder: arch-one-path
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with it?
+      description: Describe a case where the rule gives a worse result, or the part that is unclear.
+    validations:
+      required: true
+  - type: textarea
+    id: follows
+    attributes:
+      label: Code that follows the rule
+      render: dart
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: Code you would write instead
+      render: dart
+    validations:
+      required: true

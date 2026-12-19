@@ -1,0 +1,15 @@
+{
+  "name": "SIRAHIN",
+  "description": "Flutter tools for coding agents by Shehanul Islam Rahin",
+  "owner": {
+    "name": "Shehanul Islam Rahin",
+    "url": "https://github.com/SIRAHIN"
+  },
+  "plugins": [
+    {
+      "name": "flutter-expart-feature-fast",
+      "source": "./",
+      "description": "Rules for building Flutter apps with Riverpod, go_router and feature-first clean architecture."
+    }
+  ]
+}

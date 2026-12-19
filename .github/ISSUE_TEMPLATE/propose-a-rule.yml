@@ -1,0 +1,41 @@
+name: Propose a rule
+description: Suggest a rule that the guide does not have
+title: "Rule: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Use a made-up example, with no names, code or links from a client or a private project.
+  - type: input
+    id: rule
+    attributes:
+      label: The rule
+      description: One sentence that starts with DO, DON'T, PREFER, AVOID or CONSIDER.
+      placeholder: PREFER a slot over a flag when the content differs.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: The reason
+      description: What goes wrong without this rule?
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good code
+      render: dart
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad code
+      render: dart
+    validations:
+      required: true
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: Exceptions
+      description: When should someone not follow it?

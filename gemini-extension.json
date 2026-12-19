@@ -1,0 +1,5 @@
+{
+  "name": "flutter-expart-feature-fast",
+  "version": "0.1.0",
+  "description": "Rules for building Flutter apps with Riverpod, go_router and feature-first clean architecture."
+}
